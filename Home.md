@@ -34,15 +34,15 @@ This logic can be used (and *is* used) in a lot of different domains and situati
 
 **These rules are very intuitive and very easy to use**, as the implementation of the logic can be very **close to natural language**.
 
-For that matter, it seems Fuzzy Logic are much closer to how we actually reason, think, and make deductions in every day life than simple Boolean logic with only "yes" or "no" answers; life is analogic, not binary, and so are our thoughts.
+For that matter, it seems Fuzzy Logic are much closer to how we actually reason, think, and make deductions in every day life than simple Boolean logic with only "yes" or "no" answers; life is analogical, not binary, and so are our thoughts.
 
-You will also notice that there is no need for the *Else* word anymore, and that combining a lot of rules makes a system both very resilient and precise. Thus, when a lot of rules are used, **Fuzzy Logic is very resistant to mistakes, oversights or imprecisions**.
+You will also notice that there is no need for the *Else* word anymore, and that combining a lot of rules makes a system both very resilient and precise. Thus, when a lot of rules are used, **Fuzzy Logic is very resistant to mistakes, oversights or imprecision**.
 
-Note that this resilience can be a problem when trying to improve the system, as it becomes quickly difficult to understant the effect of each individual rule. When implementing Fuzzy Logic, **it is very useful to have access to the result of each individual rules**.
+Note that this resilience can be a problem when trying to improve the system, as it becomes quickly difficult to understand the effect of each individual rule. When implementing Fuzzy Logic, **it is very useful to have access to the result of each individual rules**.
 
 ## Principle
 
-Concretely, there are three important steps to use Fuzzy Logic, from getting some input variables to genereating output values.
+Concretely, there are three important steps to use Fuzzy Logic, from getting some input variables to generating output values.
 
 1. Input variables are *crisp* values, so the first step is to turn them into *fuzzy* values which can be quantified, and thus used in conditions and rules. Let's call this **_Fuzzification_**.
 2. Rules have to be defined to control output values. This is the actual **_Logic_** step.
@@ -50,16 +50,16 @@ Concretely, there are three important steps to use Fuzzy Logic, from getting som
 
 ## Fuzzification
 
-*Fuzzification* is the process of getting a precise, *crisp* value which could be used in Booolean Logic (comparing it to other values), and turning it into a *fuzzy* value, i.e. a quantified value compared to a set (or several sets) of values.
+*Fuzzification* is the process of getting a precise, *crisp* value which could be used in Boolean Logic (comparing it to other values), and turning it into a *fuzzy* value, i.e. a quantified value compared to a set (or several sets) of values.
 
-For example, let's take the speed of a car. *87kmph* is a *crisp* value. With Fuzzy Logic, we are not going to compare it to other *crips* values, but we want to quantify it, i.e. be able to answer these questions: *Is it fast? Is it slow?* The answer being *fuzzy* too and not simply *true* or *false* - we are not going to just say that this speed is fast because it is more than 50kmph, we need to *quantify* how fast it is.  
+For example, let's take the speed of a car. *87kmph* is a *crisp* value. With Fuzzy Logic, we are not going to compare it to other *crisp* values, but we want to quantify it, i.e. be able to answer these questions: *Is it fast? Is it slow?* The answer being *fuzzy* too and not simply *true* or *false* - we are not going to just say that this speed is fast because it is more than 50kmph, we need to *quantify* how fast it is.  
 In this case, what we need to do is define what *fast* and *slow* mean to be able to answer the question. And *fast* and *slow* are not single values, they are sets of values which are more or less *fast* and *slow*.
 
 ***Fuzzification* is just that: defining *sets* of values.**
 
 ### Sets
 
-A set of values associates to every single value a *truthness* or *veracity* which define how much the value is included in the set. Usually, this *veracity* is implemented as a value in the range [0, 1] where 0 means the value is not at all in the set, and 1 that the value is exactly what the set defines.
+A set of values associates to every single value a *truthiness* or *veracity* which define how much the value is included in the set. Usually, this *veracity* is implemented as a value in the range [0, 1] where 0 means the value is not at all in the set, and 1 that the value is exactly what the set defines.
 
 Back to the speed example, *fast* can be all values which are higher than 40kmph, 250kmph being the fastest one, while *slow* may represent values under 60kmph, the slowest one being 0kmph.
 
@@ -81,15 +81,15 @@ This set can be represented by a graph where the values are on the horizontal ax
 
 ![Linear shape]()
 
-And its shape is indeed linear.
+Its shape is indeed linear.
 
 It may be interesting to change the shape of the set, to better reflect what the value represents or what it may be used for.
 
 ![Sigmoid shape]()
 
-The shape of the set is given by a membership function which gives the veracity of a given value, which can be anything and have any shape.
+The shape of the set is given by a membership function. It is a function which takes any given value as variable and which result is the veracity of the inclusion of this value in the set, a.k.a its membership. Membership functions can be any function and generate any kind of shape.
 
-#### Common shapes
+#### Common shapes and membership functions
 
 ![Square shape]()  
 "IF value > limit THEN veracity IS 1 ELSE veracity is 0"
@@ -98,14 +98,14 @@ The shape of the set is given by a membership function which gives the veracity 
 A simple linear function
 
 ![Sigmoid shape]()  
-An S-shaped function, which can be the *standard logistic function*
+An S-shaped function, which can be the [*standard logistic function*](https://en.wikipedia.org/wiki/Logistic_function)
 
 ![Gaussian shape]()  
-An bell-shaped function, which is the *gaussian function*
+An bell-shaped function, which is the [*gaussian function*](https://en.wikipedia.org/wiki/Gaussian_function)
 
-It is also possible to use a *Bézier function* to define a parametric shape, or any other function.
+It is also possible to use a [*Bézier curve*](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) to define a parametric shape, or any other function.
 
-A given *crisp* value can be *above* or *below* a set. For example, 0⁰C is not in the set "comfortable", neither is 50⁰C. In this case, the "comfortable" set can have a shape with two sides:
+Note that a given *crisp* value can be *above* or *below* a set. For example, 0⁰C is not in the set "comfortable", neither is 50⁰C. In this case, the "comfortable" set can have a shape with two sides:
 
 ![Warm set]()
 
