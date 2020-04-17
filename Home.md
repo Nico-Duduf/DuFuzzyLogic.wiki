@@ -2,6 +2,26 @@
 
 - [Introduction](#introduction-to-fuzzy-logic)
   - [Advantages](Advantages)
+    - [Principle](Advantages#principle)
+- [Fuzzification](Fuzzification)
+  - [Sets](Fuzzification#sets)
+  - [Operators: IS and IS NOT](Fuzzification#operators-is-and-is-not)
+  - [Shapes](Shapes)
+    - [Common shapes and membership functions](Shapes#common-shapes-and-membership-functions)
+    - [Combining shapes](Shapes#combining-shapes)
+- [Rules and logic operators](Rules)
+  - [Operators Implementation](Rules#plementation)
+  - [Quantifiers](Quantifiers)
+    - [Condition quantifiers](Quantifiers#condition-quantifiers)
+    - [A Game of words](Quantifiers#a-game-of-words)
+    - [Linguistic](Quantifiers#linguistic)
+    - [Newspeak](Quantifiers#newlinguistic---orwellian-newspeak)
+    - [Symbolic](Quantifiers#symbolic)
+- [Crispification](Crispification)
+- [Examples](Examples)
+  - JavaScript: [Color: Redness](Redness)
+  - JavaScript: [Complex example: HVAC](AirConditionning)
+- [Existing Libraries](Libraries)
 
 ## Introduction to Fuzzy Logic
 
