@@ -1,6 +1,7 @@
 # Fuzzy Logic
 
 - [Introduction](#introduction-to-fuzzy-logic)
+  - [Advantages](Advantages)
 
 ## Introduction to Fuzzy Logic
 
