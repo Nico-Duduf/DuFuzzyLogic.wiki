@@ -6,13 +6,15 @@ Fuzzy Logic is a way to replace Boolean logic when values may not be *completely
 
 Using Fuzzy Logic is a way to test the veracity of a statement, and get a nuanced result, which can then be used to set nuanced values according to the truthness, the veracity, obtained from the statement.
 
-For example, if one wants to adjust the power of a fan, he needs to check the temperature and adjust the fan accordingly.
+For example, if one wants to adjust the power of a fan, one needs to check the temperature and adjust the fan accordingly.
 
 With boolean logic, the statement `IF the temperature IS hot THEN SET the fan on` will either turn the fan on at full power or completely off, according to a predefined limit value.
 
 With Fuzzy Logic, both the veracity and the result being fuzzy and more nuanced, the same statement will adjust precisely the power of the fan according to the hotness. With a single simple rule like this, it is like a conversion (interpolation) of the temperature value into a power value.
 
-But like Boolean logic, Fuzzy Logic becomes very interesting when combining veracities and rules. For example, it becomes easy to code a program with these rules:
+![Logic](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Logic.png)
+
+But like Boolean logic, Fuzzy Logic becomes very interesting when combining veracity and rules. For example, it becomes easy to code a program with these rules:
 
 ```
 IF the temperature IS hot THEN SET the fan on and SET the heater off
@@ -24,7 +26,7 @@ And if you combine other conditions and quantifiers, you can design quite a comp
 
 ```
 IF temperature IS hot AND humidity is high THEN SET fan top speed
-IF tempereature IS hot AND humidity is VERY low THEN SET fan moderate speed
+IF temperature IS hot AND humidity is VERY low THEN SET fan moderate speed
 etc.
 ```
 
@@ -42,6 +44,8 @@ Note that this resilience can be a problem when trying to improve the system, as
 
 ## Principle
 
+![Process](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Process.png)
+
 Concretely, there are three important steps to use Fuzzy Logic, from getting some input variables to generating output values.
 
 1. Input variables are *crisp* values, so the first step is to turn them into *fuzzy* values which can be quantified, and thus used in conditions and rules. Let's call this **_Fuzzification_**.
@@ -52,22 +56,30 @@ Concretely, there are three important steps to use Fuzzy Logic, from getting som
 
 *Fuzzification* is the process of getting a precise, *crisp* value which could be used in Boolean Logic (comparing it to other values), and turning it into a *fuzzy* value, i.e. a quantified value compared to a set (or several sets) of values.
 
+![Fuzzification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-fuzzification.png)
+
 For example, let's take the speed of a car. *87kmph* is a *crisp* value. With Fuzzy Logic, we are not going to compare it to other *crisp* values, but we want to quantify it, i.e. be able to answer these questions: *Is it fast? Is it slow?* The answer being *fuzzy* too and not simply *true* or *false* - we are not going to just say that this speed is fast because it is more than 50kmph, we need to *quantify* how fast it is.  
 In this case, what we need to do is define what *fast* and *slow* mean to be able to answer the question. And *fast* and *slow* are not single values, they are sets of values which are more or less *fast* and *slow*.
+
+![Speed sets](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-SetsSpeed.png)
 
 ***Fuzzification* is just that: defining *sets* of values.**
 
 ### Sets
 
-A set of values associates to every single value a *truthiness* or *veracity* which define how much the value is included in the set. Usually, this *veracity* is implemented as a value in the range [0, 1] where 0 means the value is not at all in the set, and 1 that the value is exactly what the set defines.
+A set of values associates to every single value a *truthiness* or *veracity* which defines how much the value is included in the set. Usually, this *veracity* is implemented as a value in the range [0, 1] where 0 means the value is not at all in the set, and 1 that the value is exactly what the set defines.
 
-Back to the speed example, *fast* can be all values which are higher than 40kmph, 250kmph being the fastest one, while *slow* may represent values under 60kmph, the slowest one being 0kmph.
+Back to the speed example, *fast* can be all values which are higher than 50kmph, 250kmph being the fastest one, while *slow* may represent values under 50kmph, the slowest one being 0kmph.
 
 As you can see, sets can overlap, and it is actually better if they overlap to be able to precisely quantify any *crisp* value.
 
 45kmph is at once just *a little bit* fast and *slightly* slow.
 
+![Warmth sets](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-SetsWarmth.png)
+
 ### Operators: IS and IS NOT
+
+![Warmth sets](https://github.com/Nico-Duduf/DuFuzzyLogic/blob/master/src-docs/images/fuzzy-texture-Is_IsNot.png)
 
 This defines the Fuzzy operators `IS` and `IS NOT`: they are the operators which get the veracity of a crisp value in a given set, like in the statement `IF 87kmph IS fast` or `IF 87kmph IS slow` or `IF 87kmph IS NOT slow`
 
@@ -75,59 +87,58 @@ They check the inclusion of the value in the given set.
 
 ### Shapes
 
-Now comes the question of *how* does the veracity transition to *"is not in the set"* (0 or false) to *"is in the set"* (1 or true). The most intuitive is that the transition may be linear, i.e. if a set begins at 0 to 100, the *crisp* value `50` has a veracity of `0.5` and the crisp value `25`  has a veracity of `0.25`.
+Now comes the question of *how* does the veracity transition to *"is not in the set"* (0 or false) to *"is in the set"* (1 or true). The most intuitive is that the transition may be linear, i.e. if a set starts at 0 up to 100, the *crisp* value `50` has a veracity of `0.5` and the crisp value `25`  has a veracity of `0.25`.
 
 This set can be represented by a graph where the values are on the horizontal axis and the veracity is on the vertical axis:
 
-![Linear shape]()
+![Linear shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-linear.png)
 
-Its shape is indeed linear.
+Its shape is linear.
 
 It may be interesting to change the shape of the set, to better reflect what the value represents or what it may be used for.
 
-![Sigmoid shape]()
+![Sigmoid shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Sigmoid.png)
 
 The shape of the set is given by a membership function. It is a function which takes any given value as variable and which result is the veracity of the inclusion of this value in the set, a.k.a its membership. Membership functions can be any function and generate any kind of shape.
 
 #### Common shapes and membership functions
 
-![Square shape]()  
+![Square shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Square.png)  
 "IF value > limit THEN veracity IS 1 ELSE veracity is 0"
 
-![Linear shape]()  
+![Linear shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-linear.png)  
 A simple linear function
 
-![Sigmoid shape]()  
+![Sigmoid shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Sigmoid.png)  
 An S-shaped function, which can be the [*standard logistic function*](https://en.wikipedia.org/wiki/Logistic_function)
 
-![Gaussian shape]()  
+![Gaussian shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-texture-Bell.png)  
 An bell-shaped function, which is the [*gaussian function*](https://en.wikipedia.org/wiki/Gaussian_function)
+
+![Reversed Gaussian shape](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-inverseBell.png)  
+The bell-shaped function may be useful in its reversed form too.
 
 It is also possible to use a [*Bézier curve*](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) to define a parametric shape, or any other function.
 
+![Shapes Comparison](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-comparison.png)
+
 Note that a given *crisp* value can be *above* or *below* a set. For example, 0⁰C is not in the set "comfortable", neither is 50⁰C. In this case, the "comfortable" set can have a shape with two sides:
 
-![Warm set]()
+![Warm set](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-warmset.png)
 
 It is also possible to have a plateau where all values are equally (and indifferentially) in the set, or true.
 
-![Warm set with plateau]()
+![Warm set with plateau](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-warmSetPlateau.png)
 
 ### Combining shapes
 
 Combining several shapes, it is possible to represent any *crisp* value from -inifinity to +infinity.
 
-![Temperature sets]()
+![Temperature sets](https://github.com/Nico-Duduf/DuFuzzyLogic/blob/master/src-docs/images/fuzzy-TemperatureSets-Logic.png)
 
-This reasonning is for 1-dimensionnal sets, but we could imagine 2 or 3-D sets, which would be represented by a fuzzy area or a fuzzy volume, allowing to quantify 2-D or 3-D values or vectors.
+This reasoning is for 1-dimensionnal sets, but we could imagine 2 or 3-D sets, which would be represented by a fuzzy area or a fuzzy volume, allowing to quantify 2-D or 3-D values or vectors.
 
-![1d set]()
-
-![2d set]()
-
-![3d set]()
-
-And it is also possible to build n-dimension sets to test n-dimension values, but the more dimensions, the more complex the functions for defining the shapes are.
+And it is also possible to build n-dimension sets to test n-dimension values (e.g. an RGB color with Alpha which is 4D) but the more dimensions, the more complex the functions for defining the shapes are.
 
 ## Rules
 
@@ -137,7 +148,7 @@ Wikipedia has a nice [List of operators](https://commons.wikimedia.org/wiki/Fuzz
 
 ### Implementation
 
-With the veracities `x`, `y` and the weight `w` in the range `[0,1]` for fuzzy logic, and `x,y,w = 0` or `1` for boolean logic.
+With the veracity `x`, `y` and the weight `w` in the range `[0,1]` for fuzzy logic, and `x,y,w = 0` or `1` for boolean logic.
 
 | Name | JavaScript, C... Boolean | Python Boolean | Fuzzy: Zadeh (linear) | Fuzzy: Hyperbolic Parabloid | Fuzzy: Yager-2 |
 |------ |---|----|---| ------ | ----- |
@@ -209,6 +220,8 @@ Or even adjectives sorted by their number of letters:
 For systems which do not need too many quantifiers and thus too many words to remember, this method can actually be useful and funny to use.
 
 ## Crispification
+
+![Crispification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-fuzzification.png)
 
 When the rules have been applied and have output some *fuzzy* value, the last step is to get back some *crisp* values to use in the system.
 
