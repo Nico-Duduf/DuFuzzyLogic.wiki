@@ -20,7 +20,7 @@
 - [Crispification](Crispification)
 - [Examples](Examples)
   - JavaScript: [Color: Redness](Redness)
-  - JavaScript: [Complex example: HVAC](AirConditionning)
+  - JavaScript: [Complex example: HVAC](AirConditioning)
 - [Existing Libraries](Libraries)
 
 ## Introduction to Fuzzy Logic
