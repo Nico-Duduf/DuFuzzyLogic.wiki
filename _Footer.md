@@ -1,0 +1,1 @@
+[Introduction](#introduction-to-fuzzy-logic) | [Fuzzification](Fuzzification) | [Rules and logic operators](Rules) | [Crispification](Crispification) | [Examples](Examples) | [Libraries](Libraries)
