@@ -221,7 +221,7 @@ For systems which do not need too many quantifiers and thus too many words to re
 
 ## Crispification
 
-![Crispification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-fuzzification.png)
+![Fuzzification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-fuzzification.png)
 
 When the rules have been applied and have output some *fuzzy* value, the last step is to get back some *crisp* values to use in the system.
 
@@ -285,7 +285,7 @@ This is what is printed:
 
 ### Air conditioning
 
-This is a comprehensive example meant to show how to use multiple sets and rules to control a (fake) air conditionning system.
+This is a comprehensive example meant to show how to use multiple sets and rules to control a (fake) air conditioning system.
 
 Here's how this system is supposed to work, based on measured temperature (in `°C`) and humidity in the air (in `%`).
 
