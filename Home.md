@@ -10,7 +10,7 @@
     - [Common shapes and membership functions](Shapes#common-shapes-and-membership-functions)
     - [Combining shapes](Shapes#combining-shapes)
 - [Rules and logic operators](Rules)
-  - [Operators Implementation](Rules#plementation)
+  - [Operators Implementation](Rules#implementation)
   - [Quantifiers](Quantifiers)
     - [Condition quantifiers](Quantifiers#condition-quantifiers)
     - [A Game of words](Quantifiers#a-game-of-words)
