@@ -221,7 +221,7 @@ For systems which do not need too many quantifiers and thus too many words to re
 
 ## Crispification
 
-![Fuzzification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-fuzzification.png)
+![Crispification](https://github.com/Nico-Duduf/DuFuzzyLogic/raw/master/src-docs/images/fuzzy-schemas-crispification.png)
 
 When the rules have been applied and have output some *fuzzy* value, the last step is to get back some *crisp* values to use in the system.
 
