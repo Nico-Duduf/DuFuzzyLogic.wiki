@@ -1,5 +1,7 @@
 # Fuzzy Logic
 
+- [Introduction](#introduction-to-fuzzy-logic)
+
 ## Introduction to Fuzzy Logic
 
 Fuzzy Logic is a way to replace Boolean logic when values may not be *completely* true or false, e.g. a temperature can be hot, but more precisely it can be *just a bit* hot or *very* hot.
